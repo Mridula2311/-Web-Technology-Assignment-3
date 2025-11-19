@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme Switcher</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            transition: background-color 0.6s ease, color 0.6s ease;
+        }
+
+        .container {
+            width: 350px;
+            text-align: center;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        h1 {
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            background: linear-gradient(45deg, #5a5cff, #3d3ff1);
+            color: white;
+            transition: transform 0.2s ease, background 0.3s ease;
+        }
+
+        button:hover {
+            transform: scale(1.08);
+            background: linear-gradient(45deg, #3d3ff1, #2e30d8);
+        }
+
+        #themeName {
+            margin-top: 25px;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 10px;
+            display: inline-block;
+            transition: 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="container">
+        <h1>Theme Switcher</h1>
+        <p>Click the button below to toggle between Light and Dark modes.</p>
+
+        <button id="themeButton">Change Theme</button>
+
+        <p id="themeName" style="background: #e6e6e6; color: #333;">Light Mode</p>
+    </div>
+
+    <script>
+        let isDark = false;
+
+        document.getElementById("themeButton").addEventListener("click", function () {
+            if (isDark) {
+                document.body.style.backgroundColor = "white";
+                document.body.style.color = "black";
+
+                document.getElementById("themeName").innerText = "Light Mode";
+                document.getElementById("themeName").style.background = "#e6e6e6";
+                document.getElementById("themeName").style.color = "#333";
+
+                isDark = false;
+
+            } else {
+                document.body.style.backgroundColor = "#000";
+                document.body.style.color = "white";
+
+                document.getElementById("themeName").innerText = "Dark Mode";
+                document.getElementById("themeName").style.background = "#222";
+                document.getElementById("themeName").style.color = "#fff";
+
+                isDark = true;
+            }
+        });
+    </script>
+
+</body>
+</html>
